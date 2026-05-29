@@ -1,0 +1,63 @@
+{
+  "name": "passmuster",
+  "version": "0.1.0",
+  "description": "Make LLM output pass muster. A tiny, model-agnostic verify-and-retry loop: generate → check (schema / predicate / LLM-judge) → retry with feedback until it passes.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "keywords": [
+    "llm",
+    "validation",
+    "retry",
+    "guardrails",
+    "llm-as-judge",
+    "structured-output",
+    "zod",
+    "standard-schema",
+    "ai",
+    "agents",
+    "self-correction",
+    "openai",
+    "anthropic"
+  ],
+  "author": "Abdulmunim Jemal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdulmunimjemal/passmuster.git"
+  },
+  "homepage": "https://oss.munim.io/passmuster/",
+  "bugs": {
+    "url": "https://github.com/abdulmunimjemal/passmuster/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.7",
+    "zod": "^4.4.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
